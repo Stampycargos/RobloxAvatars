@@ -1,0 +1,60 @@
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #1a1a1a; /* Dark theme */
+    color: white;
+    padding: 40px 20px;
+    margin: 0;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+h2 {
+    border-left: 5px solid #00b06f;
+    padding-left: 15px;
+    margin-top: 40px;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 15px;
+    margin-bottom: 50px;
+}
+
+.item-card {
+    background: #2a2a2a;
+    border: 1px solid #333;
+    border-radius: 12px;
+    aspect-ratio: 1 / 1; /* Makes it a square */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    transition: all 0.3s ease;
+    text-decoration: none; /* Makes the whole square clickable */
+    color: white;
+}
+
+.item-card:hover {
+    background: #333;
+    border-color: #00b06f;
+    transform: translateY(-5px);
+}
+
+.item-name {
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+}
+
+.view-text {
+    font-size: 0.8rem;
+    color: #00b06f;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}

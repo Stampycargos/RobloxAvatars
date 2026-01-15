@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roblox Outfit Ideas</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #121212;
+            color: white;
+            padding: 40px 20px;
+            margin: 0;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-container {
+            max-width: 1000px;
+            margin: 0 auto 60px auto;
+        }
+
+        .section-title {
+            color: #00b06f;
+            border-bottom: 2px solid #333;
+            padding-bottom: 10px;
+            margin-top: 50px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .avatar-preview-container {
+            width: 100%;
+            margin-top: 20px;
+            background: #1e1e1e;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 200px;
+        }
+
+        .avatar-main-img {
+            max-width: 100%;
+            height: auto;
+            max-height: 450px;
+            display: block;
+        }
+
+        .img-placeholder {
+            padding: 40px;
+            color: #666;
+            font-style: italic;
+            text-align: center;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .item-card {
+            background: #1e1e1e;
+            border: 2px solid #333;
+            border-radius: 10px;
+            aspect-ratio: 1 / 1; 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 15px;
+            transition: 0.3s;
+            text-decoration: none;
+            color: white;
+            box-sizing: border-box;
+        }
+
+        .item-card:hover {
+            border-color: #00b06f;
+            background: #252525;
+            transform: scale(1.05);
+        }
+
+       .item-name {
+        font-weight: bold;
+        font-size: 0.9rem;
+        line-height: 1.2rem; /* The height of one line */
+        max-height: 2.4rem;  /* Exactly two lines (1.2 x 2) */
+        margin-bottom: 8px;
+        overflow: hidden;    /* Hides anything past the second line */
+        display: block;      /* Standard display */
+        text-overflow: ellipsis;
+    }
+
+        .link-label {
+            font-size: 0.7rem;
+            background: #00b06f;
+            padding: 4px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>My Avatar Collections</h1>
+        <p>Click a square to view the item on Roblox</p>
+    </header>
+
+    <div id="main-content"></div>
+
+    <script>
+        const outfitData = [
+            {
+                ideaTitle: "Avatar Idea 1",
+                avatarImage: "images/avatar1.png", 
+                items: [
+                    { name: "Blue Top Hat with White Band", url: "https://www.roblox.com/catalog/327318670/Blue-Top-Hat-with-White-Band" },
+                    { name: "Wink-Blink", url: "https://www.roblox.com/catalog/22828351/Wink-Blink" },
+                    { name: "🍀Beach Shell Charms Hair (White)", url: "https://www.roblox.com/catalog/82832969967866/Beach-Shell-Charms-Hair-White" },
+                    { name: "Cute Sleepy Face - White", url: "https://www.roblox.com/catalog/17697720860/Cute-Sleepy-Face-White" },
+                    { name: "Godlike - Emote", url: "https://www.roblox.com/catalog/2" },
+                    { name: "Black Cargo Pants", url: "https://www.roblox.com/catalog/17884282838/black-cargo" },
+                    { name: "Sleep - Emote", url: "https://www.roblox.com/catalog/4689362868/Sleep" },
+                    { name: "TWICE The Feels - Emote", url: "https://www.roblox.com/catalog/12874468267/TWICE-The-Feels" },
+                    { name: "Shy - Emote", url: "https://www.roblox.com/catalog/3576717965/Shy" },
+                    { name: "Jumping Wave - Emote", url: "https://www.roblox.com/catalog/4940602656/Jumping-Wave" },
+                    { name: "Y2k blue cardigan with black top", url: "https://www.roblox.com/catalog/11899283490/Y2k-blue-cardigan-with-black-top" }
+                ]
+            },
+            {
+                ideaTitle: "Avatar Idea 2",
+                avatarImage: "images/avatar2.webp",
+                items: [
+                    { name: "Blue Hair", url: "https://www.roblox.com/catalog/4" },
+                    { name: "Cape", url: "https://www.roblox.com/catalog/5" },
+                    { name: "Gold Chain", url: "https://www.roblox.com/catalog/6" }
+                ]
+            },
+            {
+                ideaTitle: "Avatar Idea 3",
+                avatarImage: "images/avatar3.webp",
+                items: [
+                    { name: "Visor", url: "https://www.roblox.com/catalog/7" },
+                    { name: "Sci-Fi Suit", url: "https://www.roblox.com/catalog/8" },
+                    { name: "Robot Arm", url: "https://www.roblox.com/catalog/9" }
+                ]
+            }
+        ];
+
+        const container = document.getElementById('main-content');
+
+        outfitData.forEach(outfit => {
+            const section = document.createElement('section');
+            section.className = 'section-container';
+
+            const header = document.createElement('h2');
+            header.className = 'section-title';
+            header.innerText = outfit.ideaTitle;
+            section.appendChild(header);
+
+            const imgContainer = document.createElement('div');
+            imgContainer.className = 'avatar-preview-container';
+            
+            const img = document.createElement('img');
+            img.src = outfit.avatarImage;
+            img.className = 'avatar-main-img';
+            img.onerror = function() {
+                this.style.display = 'none';
+                imgContainer.innerHTML = `<div class="img-placeholder">
+                    <strong>[Full Avatar Image Placeholder]</strong><br>
+                    Save your image as: <code>${outfit.avatarImage}</code>
+                </div>`;
+            };
+            
+            imgContainer.appendChild(img);
+            section.appendChild(imgContainer);
+
+            const grid = document.createElement('div');
+            grid.className = 'grid-container';
+
+            outfit.items.forEach(item => {
+                const card = document.createElement('a');
+                card.href = item.url;
+                card.target = "_blank";
+                card.className = 'item-card';
+                card.innerHTML = `
+                    <div class="item-name">${item.name}</div>
+                    <div class="link-label">Get Item</div>
+                `;
+                grid.appendChild(card);
+            });
+
+            section.appendChild(grid);
+            container.appendChild(section);
+        });
+    </script>
+</body>
+</html>
